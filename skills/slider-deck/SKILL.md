@@ -92,6 +92,8 @@ slider-pptx-craft（pptx を直接）  ┴→ slider-deck（検査）  ← こ�
 | `scripts/diff_slides.py` | 前の版との差（`--format` で強調・改行も） | **前の版があるとき必ず** |
 | `scripts/html_png.py` / `scripts/pptx_diff_html.py` | HTML の絵、HTML と pptx の差 | **HTML から作った pptx のとき必ず** |
 | `scripts/probe_pptx.py` | 書体・文字サイズ・自動拡張・表の余白の要約 | 絵に違和感があるのに原因が分からないとき |
+| `scripts/carryover_check.py` | **前の版から残った回・日付**（表紙・本文・ノート・ファイル名） | **前回の資料を土台にしたとき必ず** |
+| `scripts/frame_check.py` | **器の揃い**（タイトル・メッセージライン）と**図形で組んだ表**。本文の形は揃えない | **手順2（必ず）** |
 | `scripts/story_check.py` | **読み手の目の表**（枚ごとの見出しと最初の1文、全体像の1文が無い画面の枚） | **手順3-2（必ず）** |
 | `scripts/layout_check.py` | 置き場所の検査（決めていないフォルダ・別名・日時入りの名前） | **人に渡す前に必ず** |
 | `scripts/checked.py` | サマリ行（対象・件数・前提）。**0件と未実施を区別する** | 直接は使わない |
@@ -143,6 +145,8 @@ python3 scripts/jp_wrap_check.py <対象>.pptx --before <前の版>.pptx      # 
 python3 scripts/diff_slides.py <前の版>.pptx <対象>.pptx --format        # 前の版があるとき
 python3 scripts/html_png.py <元の>/print.html                             # HTML から作ったとき
 python3 scripts/story_check.py <対象>.pptx                                 # 読み手の目の表
+python3 scripts/frame_check.py <対象>.pptx                                 # 器の揃い・図形で組んだ表・本文の空き（本文の形は見ない）
+python3 scripts/carryover_check.py <対象>.pptx --meeting <今回の回>        # 前の版から残った回・日付
 ```
 
 **各道具のサマリ行（`検査: ... 対象 n ... 指摘 n件 前提: ...`）を、報告にそのまま貼る。**

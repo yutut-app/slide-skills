@@ -59,6 +59,23 @@ REFS = {   # 担当のスキルのフォルダから見たパス
     "slider-script": ["references/10_script.md", "references/content/10_intent.md"],
 }
 
+# 参照ファイルを開かなくても届くように、要点だけを表に出す（実績: 参照を1つも開かずに作り、規約にある指摘を5件受けた）
+KEYPOINTS = {
+    "slider-pptx-craft": ["**器は揃え、本文は枚ごとに伝えたいことに合う形を選ぶ。**前の枚の本文を流用しない（新しい枚は `pptx_edit.py frame`）",
+                          "**行と列で比べるもの・一覧は PowerPoint の表**（`table`）。図形を並べて表にしない。**本文の領域を `--area` で使い切る**",
+                          "骨子は本文の「書く前の点検表」12行に1行ずつ答えて出す（定例なら前回の振り返り → 今回 → 次回）"],
+    "slider-html-craft": ["目的は「先方が何を分かるか」で書く。機能の説明を本体にしない",
+                          "本文の形は枚ごとに選ぶ（同じ形が3枚以上続いたら選び直す）。表は `<table>`",
+                          "紙面と口頭の割り振りの表を骨子と一緒に出す"],
+    "slider-deck": ["器の揃いと図形の表は `frame_check`、前の版の回・日付は `carryover_check` で見る",
+                    "本文の形は揃っていなくてよい（指摘しない）",
+                    "読み手の目の流れ（`story_check`）を必ず見る"],
+    "slider-script": ["ノートは読めば伝わる話し言葉。冒頭に「この枚で何が分かるか」",
+                      "スライドに無い中身はノートで作らない（〔要記入〕で聞く）",
+                      "`<案件>/style.md` の言い回しに従う"],
+    "slider-html-reskin": ["文は1文字も変えない", "再現できない図は黙って埋めない", "表は PowerPoint の表に変換される"],
+}
+
 _MEETING = re.compile(r"(?i)(第\s*\d+\s*回|mtg\s*\d+|meeting|会議)")
 
 
@@ -304,6 +321,11 @@ def main():
     if owner == "slider-pptx-craft" and pptx:
         print(f"- **最初に、人が手直しした最新版（{pptx[0].name}）と自分が前に出したものの差を一覧にする**（`55_revise.md` 0章）")
         print("- **直す前に、修正案の表を出して止まる。**承認の前に書き込まない")
+
+    if owner in KEYPOINTS:
+        print("\n**要点（参照ファイルを開く前に、ここだけは守る）**\n")
+        for k in KEYPOINTS[owner]:
+            print(f"- {k}")
 
     refs = REFS.get(owner) if owner else None
     if refs:
